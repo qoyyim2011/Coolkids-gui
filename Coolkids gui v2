@@ -1,0 +1,193 @@
+			-- GUI spam
+		end},
+		{"Weird Music", function()
+			-- Start strange song
+		end},
+		{"Dizzy Effect", function()
+			-- Rotate player camera
+		end},
+		{"World Flip", function()
+			-- Invert everything
+		end},
+		{"Clone Yourself x100", function()
+			-- Laggy fun
+		end},
+	}
+}
+
+local function createButton(name, position, action)
+	local button = Instance.new("TextButton")
+	button.Size = UDim2.new(1, -10, 0, 30)
+	button.Position = position
+	button.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	button.Text = name
+	button.TextColor3 = Color3.fromRGB(255, 0, 0)
+	button.TextSize = 18
+	button.Parent = frame
+	table.insert(buttons, button)
+	button.MouseButton1Click:Connect(action)
+end
+
+local function updatePage()
+	clearButtons()
+	local name = pages[currentPage]
+	local scriptList = allScripts[name:gsub(" ", "_")]
+	pageLabel.Text = "[" .. name .. "] - Page " .. currentPage
+	for i, v in ipairs(scriptList) do
+		createButton(v[1], UDim2.new(0, 5, 0, 80 + (i-1) * 35), v[2])
+	end
+end
+
+nextPageBtn.MouseButton1Click:Connect(function()
+	if currentPage < #pages then
+		currentPage += 1
+		updatePage()
+	end
+end)
+
+prevPageBtn.MouseButton1Click:Connect(function()
+	if currentPage > 1 then
+		currentPage -= 1
+		updatePage()
+	end
+end)
+
+updatePage()
+
+-- team c00lkidd join today!
+
+
+
+
+
+
+
+-- not the end of the script
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- Secret
+
+local player = game.Players.LocalPlayer
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "C00lguiV2"
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Create the corner button
+local box = Instance.new("TextButton")
+box.Size = UDim2.new(0, 100, 0, 50)
+box.Position = UDim2.new(1, -120, 0, 20)
+box.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+box.BorderColor3 = Color3.fromRGB(255, 0, 0)
+box.BorderSizePixel = 3
+box.Text = "Dont tap"
+box.TextColor3 = Color3.fromRGB(255, 0, 0)
+box.Parent = screenGui
+
+-- Add corner to box
+local boxCorner = Instance.new("UICorner")
+boxCorner.CornerRadius = UDim.new(0, 12)
+boxCorner.Parent = box
+
+-- Main GUI
+local c00lgui = Instance.new("Frame")
+c00lgui.Size = UDim2.new(0, 400, 0, 600)
+c00lgui.Position = UDim2.new(0.5, -200, 0.5, -300)
+c00lgui.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+c00lgui.BorderColor3 = Color3.fromRGB(255, 0, 0)
+c00lgui.BorderSizePixel = 5
+c00lgui.Visible = false
+c00lgui.Parent = screenGui
+
+-- Add corner to main GUI
+local guiCorner = Instance.new("UICorner")
+guiCorner.CornerRadius = UDim.new(0, 16)
+guiCorner.Parent = c00lgui
+
+-- Server Destruction Button
+local destructionButton = Instance.new("TextButton")
+destructionButton.Size = UDim2.new(0, 200, 0, 50)
+destructionButton.Position = UDim2.new(0.5, -100, 0.8, -25)
+destructionButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+destructionButton.BorderColor3 = Color3.fromRGB(255, 0, 0)
+destructionButton.BorderSizePixel = 3
+destructionButton.Text = "Destroy Server"
+destructionButton.TextColor3 = Color3.fromRGB(255, 0, 0)
+destructionButton.Parent = c00lgui
+
+-- Add corner to button
+local destroyCorner = Instance.new("UICorner")
+destroyCorner.CornerRadius = UDim.new(0, 10)
+destroyCorner.Parent = destructionButton
+
+-- Scrolling Message Area
+local messageHolder = Instance.new("ScrollingFrame")
+messageHolder.Size = UDim2.new(1, -20, 0.6, 0)
+messageHolder.Position = UDim2.new(0, 10, 0, 10)
+messageHolder.BackgroundTransparency = 1
+messageHolder.CanvasSize = UDim2.new(0, 0, 5, 0)
+messageHolder.BorderSizePixel = 0
+messageHolder.ScrollBarImageColor3 = Color3.fromRGB(255, 0, 0)
+messageHolder.Parent = c00lgui
+
+-- Add corner to message area
+local messageCorner = Instance.new("UICorner")
+messageCorner.CornerRadius = UDim.new(0, 10)
+messageCorner.Parent = messageHolder
+
+-- Sound effect
+local staplerSound = Instance.new("Sound")
+staplerSound.Name = "StaplerGodSound"
+staplerSound.SoundId = "rbxassetid://9118823106" -- You can change this
+staplerSound.Volume = 1
+staplerSound.Looped = true
+staplerSound.Parent = screenGui
+
+-- Function to create message labels
+local function addMessage(text)
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.new(1, 0, 0, 30)
+	label.BackgroundTransparency = 1
+	label.Text = text
+	label.TextColor3 = Color3.fromRGB(255, 0, 0)
+	label.TextScaled = true
+	label.Font = Enum.Font.GothamBlack
+	label.Parent = messageHolder
+	messageHolder.CanvasSize = UDim2.new(0, 0, 0, #messageHolder:GetChildren() * 30)
+end
+
+-- Show GUI, play sound, spam messages
+box.MouseButton1Click:Connect(function()
+	c00lgui.Visible = true
+	staplerSound:Play()
+
+	coroutine.wrap(function()
+		while c00lgui.Visible do
+			addMessage("GOD IS HERE")
+			wait(0.5)
+		end
+	end)()
+end)
+
+-- Server destruction logic
+destructionButton.MouseButton1Click:Connect(function()
+	for _, part in pairs(workspace:GetDescendants()) do
+		if part:IsA("BasePart") then
+			part:Destroy()
+		end
+	end
+end)
